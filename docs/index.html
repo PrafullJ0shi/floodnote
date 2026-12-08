@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>floodnote: a three-day flood note for a river point, short enough for SMS</title>
+<meta name="description" content="Turns free GloFAS river-discharge forecasts into a three-day flood-risk note, in English and Hindi, compared with that place's own yearly peaks.">
+<link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>floodnote</h1>
+<p class="lede">Pick a river point. floodnote reads the next three days of river discharge from a free forecast, compares them with that place's own yearly peaks since 1997, and writes a note short enough to send as an SMS, in English and Hindi.</p>
+
+<div class="controls">
+  <div><label for="place">Place</label><select id="place"></select></div>
+  <div><label for="date">Note date <span class="small">(past date = replay)</span></label><input id="date" type="date" min="1985-01-01"></div>
+  <div><button id="go" type="button">Make the note</button></div>
+</div>
+<div id="custom" class="controls" hidden>
+  <div><label for="cname">Name (14 letters)</label><input id="cname" value="Your point" maxlength="14"></div>
+  <div><label for="lat">Latitude</label><input id="lat" type="number" step="0.01" value="25.61"></div>
+  <div><label for="lon">Longitude</label><input id="lon" type="number" step="0.01" value="85.14"></div>
+</div>
+<div class="controls">
+  <div style="grid-column:span 2"><label for="replay">Replay a known flood month</label><select id="replay"></select></div>
+  <div><button id="replay-go" type="button" class="alt">Replay</button></div>
+</div>
+<p class="status" id="status" aria-live="polite"></p>
+<p class="err" id="err" hidden></p>
+
+<div id="out" hidden>
+  <h2>The note <span id="level" class="level"></span></h2>
+  <div class="note" id="en" lang="en"></div><p class="count" id="en-n"></p>
+  <div class="note" id="hi" lang="hi"></div><p class="count" id="hi-n"></p>
+  <h2>The three days</h2>
+  <table><thead><tr><th>Day</th><th>River flow, m³/s</th><th>Above yearly peaks</th></tr></thead><tbody id="rows"></tbody></table>
+  <h2>Last 45 days and ahead</h2>
+  <div id="chart"></div>
+  <p class="meta" id="meta"></p>
+</div>
+
+<h2>What this is and is not</h2>
+<p class="small">A prototype. The river flow is a model value (GloFAS, 5 km grid) read from the Open-Meteo flood API, not a gauge reading. Levels are relative to the cell's own record: WATCH means the peak is above half of its yearly peaks, ALERT above 80%, DANGER above 95%. It does not replace official warnings from the Central Water Commission or the state disaster authority. Dams and barrages are not modelled. No SMS is sent: the page only writes the text. See the <a href="https://github.com/PrafullJ0shi/floodnote">repository</a> for the method and the replay check.</p>
+<footer>Data: Copernicus GloFAS through <a href="https://open-meteo.com/en/docs/flood-api">Open-Meteo</a> (free, non-commercial). Built with AI-assisted coding.</footer>
+</main>
+<script src="note.js"></script><script src="app.js"></script>
+</body></html>
