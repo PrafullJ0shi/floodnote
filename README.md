@@ -10,6 +10,8 @@ peaks since 1997, not against one national threshold.
 
 **Try it:** https://prafullj0shi.github.io/floodnote/ . Pick a place, or replay a known flood month.
 
+**Demo video (2 minutes, silent with captions):** https://youtu.be/MCaETVD1FE8
+
 ![A replay for Patna, 24 Aug 2016: an ALERT note, the three days and a 45-day chart](docs/assets/page-patna-replay.png)
 
 ## How it works
